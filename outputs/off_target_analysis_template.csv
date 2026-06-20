@@ -1,0 +1,3 @@
+candidate_id,guide_20nt,genome,tool,location,gene_or_region,mismatches,notes
+HBB_plus_or_minus_example,REPLACE_WITH_GUIDE,human GRCh38,Cas-OFFinder,REPLACE_WITH_LOCATION,REPLACE_WITH_GENE_OR_REGION,REPLACE_WITH_MISMATCH_COUNT,Replace this template row with exported Cas-OFFinder or CHOPCHOP results.
+

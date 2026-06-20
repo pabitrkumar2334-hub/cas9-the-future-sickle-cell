@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cas9 The Future</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HBB / Sickle Cell Disease</p>
+          <h1>Cas9 The Future</h1>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span>
+          local scan
+        </div>
+      </header>
+
+      <section class="hero-grid" aria-label="Project summary">
+        <div class="summary-panel">
+          <div class="summary-copy">
+            <p class="label">Project Mode</p>
+            <h2>No-lab bioinformatics workflow</h2>
+            <p>
+              Candidate SpCas9 guides are scanned from the HBB reference sequence, then prepared for
+              CHOPCHOP, Benchling, and Cas-OFFinder validation.
+            </p>
+          </div>
+          <canvas id="sequenceCanvas" width="980" height="260" aria-label="Sequence visualization"></canvas>
+        </div>
+
+        <aside class="metric-panel" aria-label="Project metrics">
+          <div class="metric">
+            <span id="candidateCount">--</span>
+            <p>candidate guides</p>
+          </div>
+          <div class="metric">
+            <span>628</span>
+            <p>HBB mRNA bases</p>
+          </div>
+          <div class="metric">
+            <span>NGG</span>
+            <p>SpCas9 PAM</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel candidate-panel">
+          <div class="panel-head">
+            <div>
+              <p class="label">Guide Candidates</p>
+              <h2>Ranked local scan</h2>
+            </div>
+            <div class="controls" aria-label="Guide filters">
+              <label>
+                Strand
+                <select id="strandFilter">
+                  <option value="all">All</option>
+                  <option value="+">Plus</option>
+                  <option value="-">Minus</option>
+                </select>
+              </label>
+              <label>
+                GC range
+                <select id="gcFilter">
+                  <option value="all">All</option>
+                  <option value="balanced">40-60%</option>
+                  <option value="strict">45-55%</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Guide RNA</th>
+                  <th>PAM</th>
+                  <th>Strand</th>
+                  <th>Position</th>
+                  <th>GC</th>
+                </tr>
+              </thead>
+              <tbody id="candidateRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel detail-panel">
+          <p class="label">Selected Guide</p>
+          <h2 id="selectedId">Waiting for data</h2>
+          <div class="guide-sequence" id="selectedGuide">--------------------</div>
+          <dl class="detail-list">
+            <div>
+              <dt>PAM</dt>
+              <dd id="selectedPam">--</dd>
+            </div>
+            <div>
+              <dt>Strand</dt>
+              <dd id="selectedStrand">--</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd id="selectedLocation">--</dd>
+            </div>
+            <div>
+              <dt>GC content</dt>
+              <dd id="selectedGc">--</dd>
+            </div>
+          </dl>
+          <p class="note">
+            Local candidates require genome-aware validation before they should be presented as final
+            guide choices.
+          </p>
+        </aside>
+      </section>
+
+      <section class="panel workflow-panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">Pipeline</p>
+            <h2>Validation path</h2>
+          </div>
+          <a class="text-link" href="../report/crispr_hbb_case_study.md">Open report</a>
+        </div>
+        <img src="../visuals/crispr_workflow.svg" alt="CRISPR bioinformatics workflow diagram" />
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
